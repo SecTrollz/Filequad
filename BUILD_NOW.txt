@@ -1,0 +1,43 @@
+MISCONFIG HUNTER - IMMEDIATE BUILD INSTRUCTIONS
+================================================
+
+DOWNLOAD THE ZIP OR FOLDER, THEN:
+
+cd MisconfigHunter
+./gradlew assembleDebug
+
+APK OUTPUT:
+app/build/outputs/apk/debug/app-debug.apk
+
+INSTALL:
+adb install app/build/outputs/apk/debug/app-debug.apk
+
+THAT'S IT. NO BULLSHIT.
+
+------------------------------------------------
+WHAT YOU GET:
+- Terminal UI (black bg, green text)
+- Real-time logs (bottom half)
+- Scan results (top half)
+- 17 security checks
+- Background monitoring
+- Zero network
+- F-Droid ready
+
+REQUIREMENTS:
+- JDK 17+
+- Android SDK
+- Set ANDROID_HOME
+
+TROUBLESHOOTING:
+- Missing SDK? echo "sdk.dir=/path/to/sdk" > local.properties
+- No gradle? Use Android Studio instead
+- Won't build? Check you have API 26-35 installed
+
+ARCHITECTURE:
+6 Kotlin files = ~2500 lines
+MainActivity.kt = UI + coordination
+SecurityScanner.kt = detection engine
+MisconfigMonitorService.kt = background worker
+
+DONE.
